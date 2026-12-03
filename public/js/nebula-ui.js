@@ -227,7 +227,7 @@
     document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{index=+b.dataset.guide;render();});document.querySelectorAll('[data-guide-season]').forEach(b=>b.onclick=()=>{season=b.dataset.guideSeason;render();});render();
   }
   // 關於頁面依照設計稿排版，製作人與日期使用朋友提供的內容。
-  function about(){host.className='page-wrap';host.innerHTML=`<h1>關於星序</h1><div class="about-copy">《星序》 STELLAR SEASONS<br>　星序名稱取自星星的四季時序<br>　是一個以四季星空為主題的探索網站<br>　讓讀者從夜空中的亮星出發，認識星空與文化</div><hr class="about-rule"><p class="about-copy">網站最近更新日期：　2026/11/30</p><div class="credits"><div>設計<strong>王禹婕</strong></div><div>程式<strong>林沂嫻</strong></div></div><div style="margin-top:32px">${fold('網站介紹與觀測說明','<p>《星序｜Seasons of the Sky》是一個結合天文科普、星座神話與互動導覽的學習型網站。希望讓初次接觸觀星的人，也能從熟悉的故事開始，一步步認識真實夜空。</p><p>我們將天文學與占星文化清楚區分；互動星圖為教學示意，並非即時、精確的天文定位系統。</p>')}</div>`;}
+  function about(){host.className='page-wrap';host.innerHTML=`<h1>關於星序</h1><div class="about-copy">《星序》 STELLAR SEASONS<br>　星序名稱取自星星的四季時序<br>　是一個以四季星空為主題的探索網站<br>　讓讀者從夜空中的亮星出發，認識星空與文化</div><hr class="about-rule"><p class="about-copy">網站最近更新日期：　2026/12/03</p><div class="credits"><div>設計<strong>王禹婕</strong></div><div>程式<strong>林沂嫻</strong></div><div>指導老師<strong>俞齊山、陳珮玄</strong></div></div><div style="margin-top:32px">${fold('網站介紹與觀測說明','<p>《星序｜Seasons of the Sky》是一個結合天文科普、星座神話與互動導覽的學習型網站。希望讓初次接觸觀星的人，也能從熟悉的故事開始，一步步認識真實夜空。</p><p>我們將天文學與占星文化清楚區分；互動星圖為教學示意，並非即時、精確的天文定位系統。</p>')}</div>`;}
   // 等待可選的 Firebase 資料載入完成，再產生星圖；本機模式立即完成。
   if(page==='observatory'||page==='react-shell')return;
   if(page==='home'){cover();return;}
