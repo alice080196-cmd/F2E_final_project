@@ -1,0 +1,5 @@
+/* 指南內容切換動畫與原本版面分離，保留閱讀位置。 */
+.layout { min-width:0; }
+.panel { animation:show .25s ease-out; min-width:0; }
+@keyframes show { from {opacity:0;} to {opacity:1;} }
+@media(prefers-reduced-motion:reduce) { .panel {animation:none;} }

@@ -1,0 +1,4 @@
+/* CSS Module：時間軸網格使用原本左右交錯排列。 */
+.group { display:contents; }
+.page { width:min(100%,1450px); margin:auto; min-height:100svh; }
+.timeline { width:100%; display:grid; }

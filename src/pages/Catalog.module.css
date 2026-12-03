@@ -1,0 +1,4 @@
+/* CSS Module：圖鑑網格使用相同欄數與間距，與舊 HTML 共用樣式相容。 */
+.results { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 22px; min-width:0; }
+.focused { outline:2px solid var(--gold); outline-offset:5px; }
+@media(max-width:700px){.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 15px;}}

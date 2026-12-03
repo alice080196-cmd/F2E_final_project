@@ -1,0 +1,4 @@
+/* React 內部路由的淡入，避免動畫持續遮住內容；尊重減少動態效果偏好。 */
+.route { min-height:100svh; animation:routeEnter .42s ease-out both; }
+@keyframes routeEnter { from { opacity:.25; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .route { animation:none; } }

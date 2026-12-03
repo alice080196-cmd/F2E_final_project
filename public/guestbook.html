@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <!-- 沿用星序的繁體中文、RWD、字型和背景。 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留言板｜星序</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Serif:wdth,wght@100,400;100,600&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/nebula.css">
+  <link rel="stylesheet" href="css/guestbook.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body data-page="guestbook" data-root="">
+  <!-- 留言板是獨立頁面：不增加首頁長度，也不改原有六個導覽入口。 -->
+  <main id="content" class="page-wrap guestbook">
+    <header class="guest-header">
+      <h1>留言板</h1>
+      <p>今天看見了什麼？留下你的觀星心得或網站建議吧。</p>
+    </header>
+    <div class="guest-layout">
+      <!-- 左側留言表單：暱稱與內文皆有字數限制，避免公開個人資料。 -->
+      <section class="guest-compose" aria-labelledby="compose-title">
+        <h2 id="compose-title">留下一點星光</h2>
+        <form id="guestForm">
+          <label for="nickname">暱稱</label>
+          <input id="nickname" name="nickname" type="text" maxlength="20" placeholder="例如：觀星旅人" required autocomplete="off">
+          <label for="message">你的留言</label>
+          <textarea id="message" name="message" maxlength="300" rows="5" placeholder="想說些什麼呢？" required></textarea>
+          <div class="guest-form-meta"><span id="messageCount">0 / 300</span><span>留言將公開顯示</span></div>
+          <p class="guest-note">請勿留下電話、地址、帳號等個人資料。</p>
+          <button id="guestSubmit" type="submit" disabled>✦ 送出留言</button>
+          <p id="guestFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <!-- 右側即時更新，留言只用 textContent 顯示，不能執行 HTML。 -->
+      <section class="guest-feed" aria-labelledby="feed-title">
+        <div class="guest-feed-head"><h2 id="feed-title">星空留言</h2><span id="guestConnection" role="status">等待連線</span></div>
+        <p class="guest-note">顯示最新 50 則留言</p>
+        <div id="guestList" aria-live="polite" aria-relevant="additions text"><p class="guest-empty">正在準備留言板…</p></div>
+      </section>
+    </div>
+  </main>
+  <!-- 只載入共用視覺程式；留言板不需要載入整份天文資料。 -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/guestbook-background.js"></script>
+  <script src="js/nebula-ui.js"></script>
+  <!-- Firebase SDK 只在留言板且設定完成時才會下載。 -->
+  <script type="module" src="js/guestbook.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>
