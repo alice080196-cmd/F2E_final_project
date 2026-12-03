@@ -1,0 +1,23 @@
+【2.4 版更新】Firebase 設定及留言板請以「Firebase_2.4_設定與管理教學.txt」為準。下方為 2.0 歷史說明。
+
+星序 2.0｜期末第一階段：視覺改版
+
+開啟方式：解壓縮完整 ZIP 後，用 VS Code 的 Live Server 開啟 index.html，或部署到靜態網站空間。不要只單獨搬動 index.html。
+本版使用設計師提供的原始星雲 WebP；背景由固定定位的圖層 cover 視窗，不重複拼貼。手機版依比例裁切，原圖不會被拉伸。流星與星點以 Canvas 製作；觀測站關閉額外裝飾星點及流星，避免混淆天文星點。
+首頁 Logo 為 SVG 重建，並非直接使用設計圖截圖。字型透過 Google Fonts 載入 Kosugi Maru、Noto Serif、Noto Serif TC（思源宋體同系字型）；HY Myeong 字型檔未提供，系統有該字型時才使用，否則退回宋體。Kosugi Maru 未涵蓋的繁中文字也會使用備援字型。網路字型不可用時外觀會有差異。
+首頁增加第六個獨立圖鑑入口。星座原始圖片及資料檔保留；星座圖鑑、星座介紹、故事、共用指南、關於頁與觀測站已重新排版。
+
+主要新增程式：
+css/nebula.css：全站共用視覺、RWD、動畫與浮動面板。
+js/nebula-ui.js：首頁、時間軸、圖鑑搜尋、章節、指南、背景動畫。
+js/observatory-bootstrap.js：觀測站浮動視窗與原程式載入。
+js/firebase-config.js / firebase-loader.js：可選的 Firebase Realtime Database 讀取與本機備援。
+原有 js/observatory.js 的投影、縮放、拖曳及點擊判斷保留，只有背景色不透明度改變；js/v2.js 只新增對新版介面開放的原有函式。
+
+Firebase（尚未連上真實專案）：
+1. 在 Firebase Console 建立專案及 Realtime Database。官方：https://firebase.google.com/docs/database
+2. 將 firebase/astronomy-seed.json 匯入空的資料庫（內含原版 153 筆星點及 123 條連線）。不要覆蓋已有其他用途的資料庫。
+3. 在 Rules 貼上 firebase/database.rules.json 的內容：只有 astronomy 允許公開讀取，所有前端寫入禁止。僅適合公開的天文資料；不要放私密資料。
+4. 將 Realtime Database URL 填入 js/firebase-config.js 的 XINGXU_FIREBASE_URL（不是 Firebase Console 的頁面網址，也不要放帳號密碼或 service account）。
+5. 網站會透過 HTTPS GET /astronomy.json 讀取資料；格式或連線有問題時回到原本本機資料。開發者工具 Console 可看到失敗警告。完整正式上線前，應實際確認資料來自 Firebase、規則正確且觀測站仍正常。
+注意：目前僅提供可接上的程式與匯入資料，不代表已建立 Firebase 專案或部署成功。期末新增宇宙演化互動尚未實作。

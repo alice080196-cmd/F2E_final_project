@@ -1,0 +1,5 @@
+星座介紹頁下方星點圖已改為與星空觀測站共用 observatory-data.js 及觀測站連線關係。
+修改檔案：js/v2.js、js/constellation-shared.js、四季 constellation.html。
+注意：觀測站原始資料部分星座只有一顆或沒有星點，這些星座會顯示資料不足，而不是偽造星位。
+本版沒有聲稱已經完成權威星表的全部驗證。
+朋友可繼續將圖片放入 images/constellations，其他檔案保留。

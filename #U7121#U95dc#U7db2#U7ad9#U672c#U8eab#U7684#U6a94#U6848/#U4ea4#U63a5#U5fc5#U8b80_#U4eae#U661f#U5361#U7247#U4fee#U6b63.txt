@@ -1,0 +1,7 @@
+【本次重要修正】
+1. 星點的繪製順序與上方亮星卡片的順序不同，現在改用 data-i 明確配對，不再取第 i 個 SVG 星點。
+2. 16 個星座的 54 張亮星介紹卡片皆使用固定恆星英文 ID 精確配對；沒有介紹的輔助星不接受點擊。
+3. 補入原資料缺少的 4 顆已有文字介紹的星：Eta Aquilae、61 Cygni、Lesath、VY Canis Majoris。座標為近似 J2000，VY CMa 很暗，並非肉眼可見亮星。
+4. 星座介紹圖與觀測站都從 js/observatory-data.js 和 js/constellation-lines.js 取資料；沒有分叉。
+5. 上方圖片交給朋友放在 images/constellations/。
+6. 已執行 16 星座 54 張卡片的靜態對應檢查、JavaScript 語法與 ZIP 完整性檢查。瀏覽器因執行環境限制無法自動開啟頁面，因此沒有聲稱完成逐頁瀏覽器點擊測試。

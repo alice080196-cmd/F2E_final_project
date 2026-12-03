@@ -1,0 +1,63 @@
+星序 2.4｜Firebase 後台與留言板設定教學
+========================================
+
+此版以 2.3 為基礎，只增加留言板入口、獨立留言頁與 Firebase 接線。
+使用 Firebase Realtime Database（不是 Cloud Firestore）及 Authentication 匿名驗證。
+尚未設定真實專案，請完成下列步驟。沒有設定時原本星圖照常運作，留言板只顯示未連線提示，不會假裝留言成功。
+
+一、建立專案與 Web App
+1. 開啟 https://console.firebase.google.com/ ，登入自己的 Google 帳號。
+2. 新增專案，例如 xingxu；Google Analytics 可不開啟。建議用專屬的課堂專案。
+3. 專案總覽點網頁圖示 </>（或專案設定 → 您的應用程式 → 新增應用程式 → 網頁）。註冊網站，不必另外開啟 Firebase Hosting，原本 Netlify/GitHub Pages 可繼續使用。
+4. 在專案設定 → 一般 → 您的應用程式 → SDK 設定與設定檔（Config）找到 Web SDK 的 firebaseConfig。
+5. 在 Build / 建構 → Realtime Database → 建立資料庫，選合適地區，選鎖定模式（不是測試模式）。複製資料頁頂端的 databaseURL；例如 https://你的專案-default-rtdb.asia-southeast1.firebasedatabase.app 。實際值請以 Console 為準。
+6. Authentication → 開始使用 → Sign-in method（登入方式） → Anonymous（匿名） → 啟用並儲存。留言訪客不用手動登入。
+7. 如出現 auth/unauthorized-domain，檢查 Authentication → Settings → Authorized domains，加入網站實際網域（例如你們的 Netlify 網域）及測試所需 localhost。只加入你們控制的網域。
+
+二、匯入星點資料（只做第一次）
+1. 打開 Realtime Database → Data（資料）。
+2. 確認位在空資料庫根目錄 /，點右上角 ⋮ → Import JSON（匯入 JSON）。
+3. 選本站 firebase/astronomy-seed.json，匯入後應有 astronomy/stars（153 筆）與 astronomy/lines（123 條）。不要再把檔案匯入 astronomy 節點內，否則會多一層 astronomy。
+4. 注意：匯入 JSON 會覆蓋所選路徑的資料！有留言後不要再次匯入根目錄。若需更新，先匯出備份，再在 astronomy 節點個別修改，避免刪到 messages。
+
+三、設定安全規則
+1. Realtime Database → Rules（規則）。
+2. 把 firebase/database.rules.json 的完整內容貼上，按 Publish（發布）。
+3. astronomy：所有人可以讀，普通訪客不能寫。專案管理者可從 Firebase Console 管理。
+4. messages：訪客只能查詢以 createdAt 排序的最新至多 50 則；寫入必須已驗證，且只能新增未存在的留言。禁止前端刪改已存在留言；暱稱和留言有型態及長度檢查，時間由伺服器產生。
+5. 勿使用全站 .read:true / .write:true；勿把真實管理金鑰放進網頁。匿名驗證並非防垃圾留言保證，上線後請定期查看內容及用量。若有濫用，先停用留言新增（把 messages/$messageId/.write 改為 false 再發布），必要時再加 App Check、伺服器限流或審核。不要把根規則改成公開寫入。
+6. 本規則適用於這個專用網站的新資料庫。若資料庫已有別的應用，必須先備份並合併規則，不能直接覆蓋。
+
+四、接上網站
+1. 用 VS Code 打開解壓縮後的完整資料夾，找到 js/firebase-config.js。
+2. 將 window.XINGXU_FIREBASE_CONFIG 裡的空白欄位換成你自己的 Web SDK config 值；尤其 databaseURL 必須是 Realtime Database 真正網址。不要另外改最後一行 XINGXU_FIREBASE_URL。
+3. 設定值 apiKey、authDomain、databaseURL、projectId、appId 等來自 Web SDK config（它們是公開客戶端設定，不是管理者密碼）。不要提供 Google 密碼、登入權杖或 service account 私密金鑰。
+4. 儲存，用 Live Server 開啟 index.html；正式發布時重新上傳完整網站到原本託管服務。
+5. 確認資料庫與驗證服務在同一 Firebase 專案，瀏覽器能連上 Firebase 與 Google CDN。
+
+五、怎樣控制星點資料？
+進入 Realtime Database → Data → astronomy → stars → 展開任意編號（0 至 152）。
+en = 英文識別名稱；cn = 中文名稱；group = 星座代碼；ra = 赤經（度）；dec = 赤緯（度）；mag = 視星等；desc = 觀測站介紹文字；featured = 是否為原設計具名亮星。
+例如 stars/0 是 Sirius（天狼星）。可以暫時在 desc 後加「（後台連線測試）」；儲存後重新整理觀測站，快速尋星選天狼星，應看到該文字。測完恢復原句即可。
+修改 ra/dec/mag 前要確認真實天文資料並備份。本版特意保護英文識別名稱、星座分類、亮星點選資格、數量、連線關係；不能直接任意新增、刪除或改名，否則會使用本機備援。線條與座標在圖鑑、星座頁及觀測站共用；原版星座長篇亮星介紹、神話文章、插畫、互動探索不是後台資料，仍保持不變。星點資料在每次開啟／重新整理頁面時讀取，不是觀測站運作中即時移動星星。
+
+六、怎樣管理留言？
+首頁 → 留言板：未連線時不能送出；連線後輸入暱稱（20 字元內）、留言（300 字元內），按送出。
+Realtime Database → Data → messages：第一則成功留言後才會出現此節點。每個自動產生的 ID 下有 nickname、text、createdAt（Unix 毫秒時間戳）。
+管理員可展開一則留言，點該 ID 的刪除按鈕（或 ⋮ 的刪除選項）並確認，即可刪除不適當的留言。刪掉單筆，不要刪掉整個 messages 或根節點。前端會即時同步。管理員可在 Console 修改內容，但請尊重原留言者；一般訪客沒有編輯或刪除功能。
+可邀請組員透過 Project settings → Users and permissions 加入個別 Google 帳號，以最小必要權限協作，不共用密碼。觀察 Realtime Database Usage（使用量）及 Authentication Users，避免垃圾留言與超額用量。
+
+七、正式驗收（老師報告前必做）
+A. 觀測站 → F12 → Console 輸入 await window.XINGXU_DATA_READY（或 window.XINGXU_DATA_SOURCE）。結果 firebase = 真正雲端讀取成功；local = 本機備援。看 Console 警告排查設定、資料或網路。
+B. 修改 Sirius 的 desc 並重整星圖，確認從後台讀到；再恢復原句。圖鑑星圖也應照常顯示。
+C. 開兩個瀏覽器視窗（可用一般與無痕視窗），送出測試留言，確認另一個視窗不用重整就出現。
+D. 後台刪除測試留言，確認兩邊消失。
+E. Realtime Database Rules Playground 驗證未登入寫入、更新或刪除既存留言、修改 astronomy 均被拒絕。確認真實規則發布成功。不要以本機預覽當作雲端驗收。
+F. 測試手機 RWD、網路中斷、本機備援與正式託管網域。原有 16 星座、互動探索及觀測站不應受到影響。
+
+官方文件：
+https://firebase.google.com/docs/web/setup
+https://firebase.google.com/docs/database/web/start
+https://firebase.google.com/docs/auth/web/anonymous-auth
+https://firebase.google.com/docs/database/security/rules-conditions
+https://firebase.google.com/docs/database/manage-data-console

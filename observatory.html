@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <!-- 支援繁體中文與手機版視窗寬度。 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星空觀測站｜星序</title>
+  <!-- 線上字型：Kosugi Maru、Noto Serif 與思源宋體。 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Serif:wdth,wght@100,400;100,600&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/nebula.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body data-page="observatory" data-root="">
+  <!-- 星雲背景與流星由共用程式建立，內容置於上方。 -->
+  <main class="observation" aria-label="星空觀測站">
+  <!-- Canvas ID 與原有觀測程式一致，保留拖曳、縮放及星點判斷。 -->
+  <div id="viewport"><canvas id="sky" tabindex="0" aria-label="互動天球星圖"></canvas></div>
+  <p class="obs-instruction">拖曳移動星空，滾輪縮放，點擊亮星</p>
+  <div class="obs-coords"><span id="centerLabel"></span> · <span id="fovLabel"></span></div>
+  <aside class="float-panel star-panel" id="starPanel" aria-label="亮星資訊" hidden>
+    <button class="panel-close" data-close="starPanel" aria-label="關閉亮星資訊">×</button>
+    <div class="panel-handle" role="button" tabindex="0" aria-label="拖曳移動視窗（也可使用方向鍵）" title="拖曳移動視窗"></div><div id="starInfo" aria-live="polite"></div>
+    <div class="obs-mini">
+<strong>觀測說明</strong>
+<!-- 學習註解：建立「p」網頁元素。 -->
+<p>
+                亮星的座標以天球赤經／赤緯表示；畫面是可平移的教學星圖，不代表今晚在臺灣實際看到的方位。
+              </p>
+</div>
+  </aside>
+  <aside class="float-panel quick-panel" id="quickPanel" hidden>
+    <button class="panel-close" data-close="quickPanel" aria-label="關閉快速尋星">×</button>
+    <div class="panel-handle" role="button" tabindex="0" aria-label="拖曳移動視窗（也可使用方向鍵）" title="拖曳移動視窗"></div><h2>點擊快速尋星</h2><p class="quick-tip" id="quickTip" aria-label="快速尋星｜點擊按鈕即顯示該星位置"><span aria-hidden="true"></span></p><div id="quickStars" class="obs-quick"></div>
+  </aside>
+  <!-- 工具列按鈕沿用舊程式的 ID。圖示另由 CSS 呈現。 -->
+  <nav class="float-tools" aria-label="星空工具列">
+    <button id="quickToggle" aria-label="快速尋星" title="快速尋星"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button>
+    <button id="lines" aria-pressed="true" aria-label="星座連線" title="星座連線">星座連線</button>
+    <button id="labels" aria-pressed="true" aria-label="亮星名稱" title="亮星名稱">亮星名稱</button>
+    <button id="zoomIn" aria-label="放大" title="放大">＋</button><button id="zoomOut" aria-label="縮小" title="縮小">−</button>
+    <button id="reset" aria-label="重設視野" title="重設視野">↻</button>
+    <a href="index.html" aria-label="返回首頁" title="返回首頁">⌂</a>
+    <button id="obsHelp" aria-label="額外資訊" title="額外資訊" aria-expanded="false">⋮</button>
+    <!-- 收合工具列只改變按鈕的顯示，不改變 Canvas 大小。 -->
+    <button id="toolsCollapse" aria-label="收合工具列" title="收合工具列" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </nav>
+  <aside class="float-panel help-panel" id="helpPanel" hidden><button class="panel-close" data-close="helpPanel" aria-label="關閉說明">×</button>
+<!-- 學習註解：建立「h2」網頁元素。 -->
+<h2>星空是怎麼畫出來的？</h2>
+<!-- 學習註解：建立「p」網頁元素。 -->
+<p>
+          可點選的具名亮星採用近似的 J2000.0
+          天球赤經、赤緯與視星等資料，按座標投影到星圖，而不是隨機決定位置。暗淡背景光點僅用於氣氛，不可點選、也不代表真實恆星座標。星座連線是部分代表星的教學連線，不是
+          IAU 正式星座邊界。
+        </p>
+<!-- 學習註解：建立「p」網頁元素。 -->
+<p>
+          參考座標與核對方向：<a href="https://simbad.cds.unistra.fr/simbad/" rel="noopener noreferrer" target="_blank">SIMBAD 天體資料庫 ↗</a>、<a href="https://gea.esac.esa.int/archive/" rel="noopener noreferrer" target="_blank">ESA Gaia Archive ↗</a>。
+        </p>
+<button id="replayTour" class="tour-replay">重新觀看觀測教學</button>
+</aside>
+<!-- 第一次使用時顯示邀請；教學逐步聚焦工具，但不更動真實星圖。 -->
+<dialog id="obsTour" class="obs-tour" aria-labelledby="tourTitle">
+  <div class="tour-focus" aria-hidden="true" hidden></div>
+  <section class="tour-card">
+    <span id="tourCount" class="tour-count" hidden></span>
+    <h2 id="tourTitle">你是第一次在星序觀測星空嗎？</h2>
+    <p id="tourText">是否需要觀測教學？</p>
+    <div id="tourInvite" class="tour-actions"><button id="tourYes">是</button><button id="tourNo">否</button></div>
+    <div id="tourSteps" class="tour-actions" hidden><button id="tourSkip">結束教學</button><button id="tourBack">上一步</button><button id="tourNext">下一步</button></div>
+  </section>
+</dialog>
+</main>
+  <!-- 載入 catalog.js：依序提供資料及功能。 -->
+  <script src="js/catalog.js"></script>
+  <!-- 載入 observatory-data.js：依序提供資料及功能。 -->
+  <script src="js/observatory-data.js"></script>
+  <!-- 載入 constellation-lines.js：依序提供資料及功能。 -->
+  <script src="js/constellation-lines.js"></script>
+  <!-- 載入 firebase-config.js：依序提供資料及功能。 -->
+  <script src="js/firebase-config.js"></script>
+  <!-- 載入 firebase-loader.js：依序提供資料及功能。 -->
+  <script src="js/firebase-loader.js"></script>
+  <!-- 載入 constellation-shared.js：依序提供資料及功能。 -->
+  <script src="js/constellation-shared.js"></script>
+  <!-- 載入 nebula-ui.js：依序提供資料及功能。 -->
+  <script src="js/nebula-ui.js"></script>
+  <!-- 載入 observatory-bootstrap.js：依序提供資料及功能。 -->
+  <script src="js/observatory-bootstrap.js"></script>
+</body>
+</html>

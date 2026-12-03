@@ -1,0 +1,431 @@
+/* ===== 星序 CSS 學習註解｜v2.css =====
+   本檔僅增加中文說明，原有樣式與選擇器不變。 */
+/* XingXu Complete V2 shared enhancements */
+/* 學習註解：這是 CSS 規則的一部分，搭配前後的選擇器與屬性一起閱讀。 */
+.v2-season-art,
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-chart {
+/* 學習註解：設定寬度。 */
+  width: 100%;
+/* 學習註解：設定「min-width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  min-width: 0;
+/* 學習註解：設定背景。 */
+  background: #0d1b37;
+/* 學習註解：設定邊框。 */
+  border: 1px solid #415475;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 20px;
+/* 學習註解：設定超出容器時如何處理。 */
+  overflow: hidden;
+/* 學習註解：設定元素內部留白。 */
+  padding: 10px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：這是 CSS 規則的一部分，搭配前後的選擇器與屬性一起閱讀。 */
+.v2-season-art svg,
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-chart svg {
+/* 學習註解：決定元素的排版方式。 */
+  display: block;
+/* 學習註解：設定寬度。 */
+  width: 100%;
+/* 學習註解：設定高度。 */
+  height: auto;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：這是 CSS 規則的一部分，搭配前後的選擇器與屬性一起閱讀。 */
+.v2-pattern-star,
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-star {
+/* 學習註解：設定「cursor」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  cursor: pointer;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：設定「.v2-pattern-star」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.v2-pattern-star:hover circle:last-of-type,
+/* 學習註解：設定「.v2-star」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.v2-star:hover circle:last-of-type,
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-star.chosen circle:last-of-type {
+/* 學習註解：設定「stroke」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  stroke: #ffe3a0;
+/* 學習註解：設定「stroke-width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  stroke-width: 5;
+/* 學習註解：設定「filter」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  filter: drop-shadow(0 0 8px #fff1ad);
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：這是 CSS 規則的一部分，搭配前後的選擇器與屬性一起閱讀。 */
+.v2-pattern-feedback,
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-feedback {
+/* 學習註解：設定背景。 */
+  background: #1b304f;
+/* 學習註解：設定元素內部留白。 */
+  padding: 12px 15px;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 11px;
+/* 學習註解：設定文字顏色。 */
+  color: #f2dfb9;
+/* 學習註解：設定文字大小。 */
+  font-size: 14px;
+/* 學習註解：設定「margin-top」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  margin-top: 8px;
+/* 學習註解：設定「line-height」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  line-height: 1.6;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-feedback p {
+/* 學習註解：設定元素外部間距。 */
+  margin: 3px 0;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-disclaimer {
+/* 學習註解：設定文字大小。 */
+  font-size: 12px;
+/* 學習註解：設定「line-height」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  line-height: 1.7;
+/* 學習註解：設定文字顏色。 */
+  color: #b5c8e2;
+/* 學習註解：設定元素外部間距。 */
+  margin: 9px 4px 3px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-tabs {
+/* 學習註解：決定元素的排版方式。 */
+  display: flex;
+/* 學習註解：設定元素之間的距離。 */
+  gap: 8px;
+/* 學習註解：設定「margin-bottom」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  margin-bottom: 10px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-tabs button {
+/* 學習註解：設定「flex」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  flex: 1;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 25px;
+/* 學習註解：設定邊框。 */
+  border: 1px solid #5d7091;
+/* 學習註解：設定背景。 */
+  background: #1a2d4b;
+/* 學習註解：設定文字顏色。 */
+  color: #f0f4fa;
+/* 學習註解：設定元素內部留白。 */
+  padding: 9px 6px;
+/* 學習註解：設定「cursor」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  cursor: pointer;
+/* 學習註解：設定文字大小。 */
+  font-size: 13px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-tabs button.active {
+/* 學習註解：設定背景。 */
+  background: #e8cb93;
+/* 學習註解：設定文字顏色。 */
+  color: #101d35;
+/* 學習註解：設定文字粗細。 */
+  font-weight: 700;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-collage {
+/* 學習註解：決定元素的排版方式。 */
+  display: grid;
+/* 學習註解：設定網格欄位。 */
+  grid-template-columns: 1fr 1fr;
+/* 學習註解：設定元素之間的距離。 */
+  gap: 10px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-collage a {
+/* 學習註解：設定邊框。 */
+  border: 1px solid #4e6280;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 15px;
+/* 學習註解：設定超出容器時如何處理。 */
+  overflow: hidden;
+/* 學習註解：設定「text-decoration」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  text-decoration: none;
+/* 學習註解：設定文字顏色。 */
+  color: #e8d1a4;
+/* 學習註解：設定背景。 */
+  background: #0d1b37;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-collage a:hover {
+/* 學習註解：設定「border-color」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  border-color: #e8cb93;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-collage .v2-chart {
+/* 學習註解：設定元素內部留白。 */
+  padding: 0;
+/* 學習註解：設定邊框。 */
+  border: 0;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 0;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-collage span {
+/* 學習註解：決定元素的排版方式。 */
+  display: block;
+/* 學習註解：設定元素內部留白。 */
+  padding: 5px 12px 11px;
+/* 學習註解：設定文字大小。 */
+  font-size: 13px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-star-card {
+/* 學習註解：設定「cursor」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  cursor: pointer;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-star-card:hover {
+/* 學習註解：設定「border-color」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  border-color: #e8cb93;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-cta {
+/* 學習註解：決定元素的排版方式。 */
+  display: block;
+/* 學習註解：設定文字顏色。 */
+  color: #e8cb93;
+/* 學習註解：設定文字大小。 */
+  font-size: 13px;
+/* 學習註解：設定「margin-top」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  margin-top: 14px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-deep summary {
+/* 學習註解：設定「list-style」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  list-style: none;
+/* 學習註解：設定「cursor」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  cursor: pointer;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-deep summary::-webkit-details-marker {
+/* 學習註解：決定元素的排版方式。 */
+  display: none;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-deep h3 {
+/* 學習註解：設定文字顏色。 */
+  color: #e8cb93;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-deep-body {
+/* 學習註解：設定「border-top」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  border-top: 1px solid #415475;
+/* 學習註解：設定「margin-top」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  margin-top: 17px;
+/* 學習註解：設定「padding-top」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  padding-top: 16px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-deep-body svg {
+/* 學習註解：設定寬度。 */
+  width: 100%;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 13px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-deep-body p {
+/* 學習註解：設定「line-height」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  line-height: 1.85;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：這是 CSS 規則的一部分，搭配前後的選擇器與屬性一起閱讀。 */
+.hero > .v2-season-art,
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.hero > .v2-chart {
+/* 學習註解：設定「min-width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  min-width: 0;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.diagram .v2-chart {
+/* 學習註解：設定元素內部留白。 */
+  padding: 0;
+/* 學習註解：設定邊框。 */
+  border: 0;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.v2-season-art {
+/* 學習註解：設定「max-width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  max-width: 100%;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：當螢幕符合這個條件時，套用接下來的響應式排版規則。 */
+@media (max-width: 720px) {
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+  .v2-tabs button {
+/* 學習註解：設定文字大小。 */
+    font-size: 11px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+  }
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+  .v2-season-art {
+/* 學習註解：設定元素內部留白。 */
+    padding: 5px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+  }
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+  .v2-pattern-feedback {
+/* 學習註解：設定文字大小。 */
+    font-size: 12px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+  }
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+
+/* 朋友交接版：星座形象圖片區（與下方可點擊星點圖分離） */
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-slot {
+/* 學習註解：設定寬度。 */
+  width: 100%;
+/* 學習註解：設定「min-height」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  min-height: 340px;
+/* 學習註解：設定「aspect-ratio」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  aspect-ratio: 600/420;
+/* 學習註解：讓邊角呈現圓弧。 */
+  border-radius: 20px;
+/* 學習註解：設定背景。 */
+  background: radial-gradient(ellipse at 50% 45%, #203757, #0d1b37 72%);
+/* 學習註解：設定邊框。 */
+  border: 1px solid #415475;
+/* 學習註解：決定元素的排版方式。 */
+  display: grid;
+/* 學習註解：設定「place-items」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  place-items: center;
+/* 學習註解：設定超出容器時如何處理。 */
+  overflow: hidden;
+/* 學習註解：設定元素的定位方式。 */
+  position: relative;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-slot img {
+/* 學習註解：設定寬度。 */
+  width: 100%;
+/* 學習註解：設定高度。 */
+  height: 100%;
+/* 學習註解：設定「object-fit」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  object-fit: contain;
+/* 學習註解：設定元素的定位方式。 */
+  position: absolute;
+/* 學習註解：設定「inset」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  inset: 0;
+/* 學習註解：設定元素的前後層級。 */
+  z-index: 2;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-fallback {
+/* 學習註解：決定元素的排版方式。 */
+  display: flex;
+/* 學習註解：設定「flex-direction」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  flex-direction: column;
+/* 學習註解：設定交叉軸對齊。 */
+  align-items: center;
+/* 學習註解：設定主軸排列。 */
+  justify-content: center;
+/* 學習註解：設定元素之間的距離。 */
+  gap: 12px;
+/* 學習註解：設定「text-align」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  text-align: center;
+/* 學習註解：設定文字顏色。 */
+  color: #e9d0a0;
+/* 學習註解：設定元素內部留白。 */
+  padding: 20px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-fallback strong {
+/* 學習註解：設定文字大小。 */
+  font-size: clamp(25px, 4vw, 40px);
+/* 學習註解：設定文字顏色。 */
+  color: #f5f0e7;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-fallback span:not(.xx-art-symbol) {
+/* 學習註解：設定「letter-spacing」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  letter-spacing: 0.22em;
+/* 學習註解：設定文字大小。 */
+  font-size: 13px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-fallback small {
+/* 學習註解：設定文字顏色。 */
+  color: #aec0d8;
+/* 學習註解：設定文字大小。 */
+  font-size: 12px;
+/* 學習註解：設定「max-width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  max-width: 330px;
+/* 學習註解：設定「line-height」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  line-height: 1.7;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-symbol {
+/* 學習註解：設定文字大小。 */
+  font-size: 70px;
+/* 學習註解：設定文字顏色。 */
+  color: #e8cb93;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+.xx-art-slot.xx-loaded .xx-art-fallback {
+/* 學習註解：設定「visibility」這個 CSS 屬性，調整元素的外觀或排列。。 */
+  visibility: hidden;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+/* 學習註解：當螢幕符合這個條件時，套用接下來的響應式排版規則。 */
+@media (max-width: 720px) {
+/* 學習註解：選出符合這個選擇器的網頁元素，以下設定會套用在它們身上。 */
+  .xx-art-slot {
+/* 學習註解：設定「min-height」這個 CSS 屬性，調整元素的外觀或排列。。 */
+    min-height: 240px;
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+  }
+/* 學習註解：這一行用來開始或結束一組樣式設定。 */
+}
+
+/* Friend artwork: atlas covers and deep-sky photos, without changing card layouts. */
+/* 學習註解：設定「.xx-atlas-image { position」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-atlas-image { position:relative; width:100%; aspect-ratio:600/420; background:#0d1b37; overflow:hidden; display:grid; place-items:center; }
+/* 學習註解：設定「.xx-atlas-image img { width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-atlas-image img { width:100%; height:100%; position:absolute; inset:0; object-fit:contain; z-index:1; }
+/* 學習註解：設定「.xx-atlas-fallback { color」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-atlas-fallback { color:#e8cb93; font-size:14px; text-align:center; padding:18px; }
+/* 學習註解：設定「.xx-atlas-image.xx-loaded .xx-atlas-fallback { visibility」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-atlas-image.xx-loaded .xx-atlas-fallback { visibility:hidden; }
+/* 學習註解：設定「.xx-deep-image { position」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-deep-image { position:relative; width:100%; aspect-ratio:560/180; overflow:hidden; border-radius:14px; background:#0c1a35; }
+/* 學習註解：設定「.xx-deep-image > img { position」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-deep-image > img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:2; }
+/* 學習註解：設定「.xx-deep-placeholder, .xx-deep-placeholder svg { width」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-deep-placeholder, .xx-deep-placeholder svg { width:100%; height:100%; display:block; }
+/* 學習註解：設定「.xx-deep-image.xx-loaded .xx-deep-placeholder { visibility」這個 CSS 屬性，調整元素的外觀或排列。。 */
+.xx-deep-image.xx-loaded .xx-deep-placeholder { visibility:hidden; }

@@ -1,0 +1,23 @@
+《星序》宇宙寶藏圖片放置說明（2026-11-03）
+
+重要：妳朋友交來的 F2E_HW_LYS_v2.zip 內只有 16 張星座圖片，沒有任何宇宙寶藏的照片。
+所以目前網頁顯示原本的星系示意圖是正常的，不是圖片被隱藏。
+
+把每個星座「03・遙遠的宇宙寶藏」兩張卡片的照片放到本資料夾：
+檔名為「星座英文代碼-卡片序號」，例如 leo-1.png、leo-2.png。
+支援 .png、.jpg、.jpeg、.webp，毋須修改 HTML / JS。
+第一張對應左邊卡片，第二張對應右邊卡片。
+
+春季：leo-1、leo-2；virgo-1、virgo-2；bootes-1、bootes-2；cancer-1、cancer-2
+夏季：lyra-1、lyra-2；aquila-1、aquila-2；cygnus-1、cygnus-2；scorpius-1、scorpius-2
+秋季：andromeda-1、andromeda-2；pegasus-1、pegasus-2；cassiopeia-1、cassiopeia-2；perseus-1、perseus-2
+冬季：orion-1、orion-2；taurus-1、taurus-2；gemini-1、gemini-2；canis_major-1、canis_major-2
+
+注意：部分卡片介紹多個深空天體（例如獅子座三重星系），請選擇能代表該卡片主題的照片，勿拿不相干的天體圖替代。
+沒有放圖時保留原本示意圖，不會破圖。
+
+來源標示：圖片確實取自 Stellarium 才可寫 Image source: Stellarium。
+Stellarium 內所使用的天文照片可能有各自的作者及授權，應確認圖片的實際出處和使用條款。
+目前網頁載入正式圖片時顯示來源待確認提醒，不會擅自聲稱全部由 Stellarium 提供。
+
+這次修改僅涉及深空圖片讀取；原本 16 張星座圖片、星圖點擊、觀測站、排版均保留。

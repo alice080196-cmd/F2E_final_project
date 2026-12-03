@@ -1,0 +1,57 @@
+/* 只影響新增的首頁第七個入口，原本六個入口的位置與動畫不變。 */
+.cover-link.s7 { left:57%; top:76%; font-size:1.75cqw; --nav-delay:.6s; }
+/* 留言板保留星雲留白，用細線分隔，不使用原版的大型實心卡片。 */
+.guestbook { max-width:1280px; }
+.guest-header { margin:0 0 46px; }
+.guest-header h1 { margin-bottom:12px; }
+.guest-header p { color:#eee5ef; font-size:1em; }
+.guest-layout { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); gap:clamp(28px,6vw,90px); align-items:start; }
+.guest-compose h2,.guest-feed h2 { font-size:clamp(21px,2.4vw,29px); margin-bottom:17px; letter-spacing:.11em; }
+.guest-compose form { display:grid; gap:9px; }
+.guest-compose label { font-size:.94em; }
+.guest-compose input,.guest-compose textarea { width:100%; min-width:0; color:white; font:inherit; font-size:16px; padding:11px 14px; background:#0d091c92; border:1px solid #ffffff70; border-radius:5px; }
+.guest-compose textarea { resize:vertical; min-height:140px; }
+.guest-compose input:focus,.guest-compose textarea:focus { outline:1px solid var(--gold); outline-offset:2px; }
+.guest-compose ::placeholder { color:#d1c4d4; opacity:.84; }
+.guest-form-meta { display:flex; justify-content:space-between; gap:8px; font-size:.76em; color:#e0d4e2; }
+.guest-note { font-size:.82em; color:#e8dce9; }
+#guestSubmit { justify-self:start; padding:8px 22px; border:1px solid #fff9; border-radius:999px; margin-top:10px; transition:color .2s,border-color .2s,background .2s; }
+#guestSubmit:hover:not(:disabled) { border-color:var(--gold); background:#ffb12215; }
+#guestSubmit:disabled { opacity:.45; cursor:not-allowed; }
+#guestFeedback { font-size:.85em; min-height:1.6em; overflow-wrap:anywhere; }
+.guest-feed-head { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; justify-content:space-between; }
+.guest-feed-head h2 { margin:0; }
+#guestConnection { font-size:.76em; color:#fff1c9; }
+.guest-feed > .guest-note { margin:10px 0 14px; }
+.guest-entry { border-bottom:1px solid #ffffff60; padding:17px 0; animation:appear .4s ease both; }
+.guest-entry header { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.guest-entry h3 { font-size:1em; color:#fff1c9; overflow-wrap:anywhere; }
+.guest-entry time { font-size:.73em; color:#e3dbe7; }
+.guest-entry p { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:8px; font-size:.94em; }
+.guest-empty { color:#e8dce9; border-top:1px solid #ffffff60; padding:18px 0; font-size:.9em; }
+/* 手機入口安排在左下方空位，表單與留言由雙欄改為直向。 */
+@media(max-width:700px) {
+  .cover-link.s7 { left:13%; top:89%; font-size:clamp(16px,4.4vw,23px); }
+  .guestbook { padding:88px 7% 65px; }
+  .guest-header { margin-bottom:28px; }
+  .guest-layout { grid-template-columns:minmax(0,1fr); gap:35px; }
+  .guest-feed { border-top:1px solid #ffffff60; padding-top:25px; }
+}
+@media(prefers-reduced-motion:reduce) { .guest-entry,.cover-link.s7 { animation:none!important; } }
+
+/* 回覆沿用細線與白金色，不改原本留言表單或其他頁面。 */
+.reply-toggle { display:block; padding:4px 0; margin-top:10px; color:#fff1c9; font-size:.8em; text-align:left; }
+.reply-panel { border-left:1px solid #ffffff65; padding:10px 0 8px clamp(12px,2vw,24px); margin-top:8px; }
+.reply-heading { font-size:.82em; color:#fff1c9; font-weight:400; margin:0 0 8px; }
+.reply-entry { padding:8px 0; border-bottom:1px solid #ffffff30; }
+.reply-entry strong { font-size:.86em; color:#fff1c9; overflow-wrap:anywhere; }
+.reply-entry p,.reply-empty { font-size:.83em; }
+.reply-form { display:grid; gap:6px; margin-top:12px; }
+.reply-form label { font-size:.8em; }
+.reply-form input,.reply-form textarea { min-width:0; width:100%; color:white; font:inherit; font-size:16px; padding:8px 10px; background:#0d091c92; border:1px solid #ffffff70; border-radius:5px; }
+.reply-form textarea { resize:vertical; }
+.reply-form input:focus,.reply-form textarea:focus { outline:1px solid var(--gold); outline-offset:2px; }
+.reply-count { color:#e0d4e2; font-size:.72em; }
+.reply-send { justify-self:start; border:1px solid #fff9; border-radius:999px; padding:5px 15px; font-size:.82em; }
+.reply-send:disabled { opacity:.45; cursor:not-allowed; }
+.reply-feedback { font-size:.8em!important; margin:0!important; }

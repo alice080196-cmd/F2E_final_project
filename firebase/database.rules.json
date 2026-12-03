@@ -1,0 +1,56 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "astronomy": {
+      ".read": true,
+      ".write": false
+    },
+    "messages": {
+      ".read": "query.orderByChild == 'createdAt' && query.limitToLast != null && query.limitToLast > 0 && query.limitToLast <= 50",
+      ".indexOn": [
+        "createdAt"
+      ],
+      "$messageId": {
+        ".write": "auth != null && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['nickname', 'text', 'createdAt'])",
+        "nickname": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20 && newData.val().matches(/\\S/)"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300 && newData.val().matches(/\\S/)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "replies": {
+      "$messageId": {
+        ".read": "root.child('messages').child($messageId).exists() && query.orderByChild == 'createdAt' && query.limitToLast != null && query.limitToLast > 0 && query.limitToLast <= 50",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$replyId": {
+          ".write": "auth != null && root.child('messages').child($messageId).exists() && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['nickname', 'text', 'createdAt'])",
+          "nickname": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20 && newData.val().matches(/\\S/)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300 && newData.val().matches(/\\S/)"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() == now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+《星序》圖片製作者交付說明（2026-11-02）
+
+這是可供朋友接手修改的完整網站版本，但不是「16 星座全部完成天文校準」版本。
+
+已完成：原有 26 HTML、CSS/JS 分離、四季文案、四季代表星群快速定位。星座介紹頁的亮星改為依現有 J2000 近似座標相對投影，不再把原先隨意排列的星點標示為真實位置。原有三模式保留；金色輪廓仍是未校準的藝術示意，不可當作定位依據。
+
+重要：缺少的亮星未補假資料，沒有經外部完整星表逐筆比對；部分星座目前只有 0～3 顆星，參考 SVG 不適合直接拿來對齊完整動物圖像。請朋友先收集透明 PNG/SVG 與保留原始檔，不要依金色輪廓定稿。
+
+星座座標資料來源：原專案 observatory-data.js 的既有近似座標；星座邊界與藝術連線不等同。IAU 只正式定義星座天區邊界，並無唯一官方星座連線圖。
+
+網站測試：請用 VS Code Live Server 開啟 index.html，依序測試 4 季頁面、16 星座、三模式切換、觀測站拖曳縮放和快速尋星。
+
+星座現有資料數：
+獅子座 leo: 3 顆；Regulus, Algieba, Denebola
+室女座 virgo: 1 顆；Spica
+牧夫座 bootes: 1 顆；Arcturus
+巨蟹座 cancer: 0 顆；
+天琴座 lyra: 1 顆；Vega
+天鷹座 aquila: 1 顆；Altair
+天鵝座 cygnus: 1 顆；Deneb
+天蠍座 scorpius: 2 顆；Antares, Shaula
+仙女座 andromeda: 3 顆；Alpheratz, Mirach, Almach
+飛馬座 pegasus: 4 顆；Enif, Markab, Scheat, Algenib
+仙后座 cassiopeia: 4 顆；Schedar, Caph, Ruchbah, Segin
+英仙座 perseus: 2 顆；Mirfak, Algol
+獵戶座 orion: 5 顆；Rigel, Betelgeuse, Alnitak, Alnilam, Mintaka
+金牛座 taurus: 2 顆；Aldebaran, Elnath
+雙子座 gemini: 3 顆；Pollux, Castor, Alhena
+大犬座 canis_major: 2 顆；Sirius, Adhara
+
+官方參考：https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx
+HYG v4.1 星表：https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv
