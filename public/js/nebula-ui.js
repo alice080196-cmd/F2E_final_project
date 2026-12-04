@@ -139,7 +139,7 @@
     // WELCOME 的 O 使用正向星芒；兩條底線分開繪製，讓動畫依序延伸。
     const word=`<div class="welcome-word" aria-label="WELCOME"><span class="welcome-left">WELC</span><svg class="welcome-star" viewBox="-56 -59 112 118" aria-hidden="true"><g>${coverStar}</g></svg><span class="welcome-right">ME</span></div><svg class="welcome-lines" viewBox="0 0 520 26" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(12 12) scale(.27)"><g class="welcome-origin">${coverStar}</g></g><path class="welcome-rule first" pathLength="1" d="M22 12 H490" fill="none" stroke="currentColor" stroke-width=".9"/><path class="welcome-rule second" pathLength="1" d="M58 17 H520" fill="none" stroke="currentColor" stroke-width=".9"/></svg>`;
     const nav=[['四季星空','seasons.html'],['觀星指南','guide.html'],['神話故事','myths.html'],['星空觀測站','observatory.html'],['關於星序','about.html'],['16 星座圖鑑','catalog.html'],['留言板','guestbook.html'],['宇宙生命劇場','stellar-life.html']];
-    host.innerHTML=`<div class="cover-stage"><div class="cover-logo">${logo}</div><div class="cover-welcome">${word}</div>${nav.map(([label,url],i)=>`<a class="cover-link s${i+1}" href="${link(url)}"><span class="spark" aria-hidden="true">✦</span>${label}</a>`).join('')}</div>`;
+    host.innerHTML=`<div class="cover-stage"><div class="cover-logo"><img class="xx28-brand" src="${root}images/brand/logo-light.webp" alt="星序"></div><div class="cover-welcome">${word}</div>${nav.map(([label,url],i)=>`<a class="cover-link s${i+1}" href="${link(url)}"><span class="spark" aria-hidden="true">✦</span>${label}</a>`).join('')}</div>`;
     host.className='cover';
   }
   // 四季與神話總覽使用同一個時間軸元件，連結的目標不同。
@@ -199,6 +199,9 @@
     // 星座介紹與形象插畫移到代表亮星前面，預設展開，不修改原本的文字或圖片。
     host.innerHTML=hero(s,d,false)+`<section class="detail-section intro-section" id="intro">${fold('星座介紹與形象插畫',`<p>${esc(d.lead)}</p><img class="extra-art" src="${link('images/constellations/'+s.id+'.png')}" alt="${esc(d.cn)}原版形象插畫"><div class="fact-list">${facts}</div>`).replace('<details class="disclosure">','<details class="disclosure" open>')}</section><section class="detail-section bright-section" id="bright"><h2 class="section-heading">代表亮星</h2>${ui.chart(s.id)}${fold('所有亮星資料',d.stars.map(([n,t],i)=>`<button class="star-reference" data-star="${i}">✦ ${esc(n)}</button><p>${esc(t)}</p>`).join(''))}</section>${window.XINGXU_EXTRA?.mount(s.id)||''}<section class="detail-section" id="deep"><h2 class="section-heading">相關天體</h2>${deep}</section><section class="detail-section" id="additional"><h2 class="section-heading">星座補充資料</h2>${fold('辨認星座與歷史文化',`<p>${esc(d.recognize)}</p><p>${esc(d.history)}</p><p>星座連線圖是辨識輔助，實際尋星時請搭配可信星圖或觀星 App。觀測月份是一般性建議，不代表特定今晚的可見性或天氣。</p>`)}${fold('星座背後的神話',`<h3>${esc(d.mythtitle)}</h3><p>${esc(d.mythlead)}</p><a href="${detailLink(s,true)}">閱讀完整故事 →</a>`)}${fold('參考資料與製作說明',`<p>本文依參考資料整理並重新撰寫。神話為文化傳說，不是科學史實。</p>${sources(d)}`)}<nav class="bottom-nav"><a href="${link('catalog.html?season='+s.season)}">同季星座圖鑑</a><a href="${link('guide.html?season='+s.season)}">觀星指南</a><a href="${detailLink(s,true)}">神話故事</a></nav></section>`;
     ui.bindChart(host);
+    // 2.8：在已選亮星的回饋區補上劇場入口，不變更星點位置或原有內容。
+    const attachLife=i=>{const name=d.stars[i]?.[0];const f=host.querySelector('.v2-feedback');if(!name||!f)return;const candidates=(window.XINGXU_STARS||[]).filter(x=>x.group===s.id);const target=candidates.find(x=>name.includes(x.en))||candidates.find(x=>x.cn&&name.includes(x.cn))||(name.includes('Navi')?candidates.find(x=>x.en==='Gamma Cassiopeiae'):name.includes('Tarf')?candidates.find(x=>x.en==='Altarf'):null);if(!target)return;f.querySelector('.xx28-life-link')?.remove();const a=document.createElement('a');a.className='xx28-life-link';a.href=root+'stellar-life.html?star='+encodeURIComponent(target.en);a.textContent='✦ 探索這顆恆星的一生';f.append(a);};
+    host.querySelectorAll('.v2-star').forEach(node=>{node.addEventListener('click',()=>attachLife(+node.dataset.i));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')attachLife(+node.dataset.i);});});
     window.XINGXU_ANIMATE_CONSTELLATION?.(host,s.id);
     // 秋季與冬季的期中互動探索已獨立顯示於代表亮星與相關天體之間，綁定原本事件。
     window.XINGXU_EXTRA?.bind();
@@ -244,43 +247,21 @@
 /* 2.7：共用麵包屑與操作星光。純裝飾不攔截任何事件。 */
 (() => {
   const page=document.body.dataset.page, root=document.body.dataset.root||'';
-  const labels={seasons:'四季星空',catalog:'16 星座圖鑑',myths:'神話故事',guide:'觀星指南',about:'關於星序',guestbook:'留言板',observatory:'星空觀測站','stellar-life':'宇宙生命劇場'};
-  const seasons={spring:'春季',summer:'夏季',autumn:'秋季',winter:'冬季'};
-  let nav;
-  function crumbs(){
-    nav?.remove();
-    let key=page==='react-shell'?location.hash.replace(/^#\/?/,'').split('?')[0]:page;
-    if(!key||key==='home'||!labels[key]&&!['season-index','new-detail','new-story'].includes(key))return;
-    const home=page==='react-shell'?'#/':root+'index.html#/';
-    const items=[['首頁',home]];
-    const season=location.pathname.match(/\/(spring|summer|autumn|winter)\//)?.[1];
-    if(['new-detail','new-story','season-index'].includes(key)){
-      const parent=key==='new-story'?'myths':'catalog';
-      if(key!=='season-index'){
-        items.push([labels[parent],home+parent]);
-        const candidates=(window.XINGXU_CATALOG||[]).filter(s=>s.season===season);
-        const star=candidates.find(s=>s.id===new URLSearchParams(location.search).get('id'))||candidates[0];
-        if(season&&key==='new-detail')items.push([seasons[season],home+'catalog?season='+season]);
-        items.push([(star?.cn||'星座')+(key==='new-story'?'神話':'')]);
-      } else {items.push([labels.catalog,home+'catalog'],[seasons[season]||'星座']);}
-    }else items.push([labels[key]]);
-    nav=document.createElement('nav');nav.className='xx27-crumb';nav.setAttribute('aria-label','麵包屑導覽');
-    const ol=document.createElement('ol');
-    items.forEach(([name,href])=>{const li=document.createElement('li'),el=document.createElement(href?'a':'span');el.textContent=name;if(href)el.href=href;else el.setAttribute('aria-current','page');li.append(el);ol.append(li);});nav.append(ol);document.body.append(nav);
-  }
-  crumbs();addEventListener('hashchange',crumbs);
   // 精確星圖維持原游標與拖曳操作；手機與減少動態偏好不播放拖尾。
   if(page==='observatory')return;
   const fine=matchMedia('(hover:hover) and (pointer:fine)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let canvas,ctx,w,h,raf=0,particles=[],last=null,lastAt=0;
+  let canvas,ctx,w,h,raf=0,particles=[],trail=[];
   function resize(){if(!canvas)return;const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   function ensure(){if(canvas)return true;canvas=document.createElement('canvas');ctx=canvas.getContext('2d');if(!ctx){canvas=null;return false;}canvas.className='xx27-particles';canvas.setAttribute('aria-hidden','true');document.body.append(canvas);resize();return true;}
-  function draw(t){raf=0;ctx.clearRect(0,0,w,h);particles=particles.filter(p=>t-p.t<p.life);for(const p of particles){const f=Math.max(0,(t-p.t)/p.life),a=(1-f)*p.a;ctx.globalAlpha=a;ctx.strokeStyle=p.color;ctx.fillStyle=p.color;ctx.lineWidth=1.1;ctx.lineCap='round';if(p.kind==='trail'){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.dx*(1-f),p.y-p.dy*(1-f));ctx.stroke();}else{const x=p.x+p.dx*f,y=p.y+p.dy*f,r=1.2+2*(1-f);ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.stroke();}}ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(draw);}
-  function add(p){particles.push(p);if(particles.length>70)particles.splice(0,particles.length-70);if(!raf)raf=requestAnimationFrame(draw);}
-  function reset(){last=null;particles=[];cancelAnimationFrame(raf);raf=0;if(ctx)ctx.clearRect(0,0,w,h);}
+  function tick(){if(!raf)raf=requestAnimationFrame(draw);}
+  function draw(t){raf=0;ctx.clearRect(0,0,w,h);trail=trail.filter(p=>t-p.t<230);particles=particles.filter(p=>t-p.t<420);ctx.lineCap='round';ctx.lineJoin='round';
+    for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i];if(b.t-a.t>65||Math.hypot(b.x-a.x,b.y-a.y)>110)continue;const alpha=Math.max(0,1-(t-b.t)/230);const g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);g.addColorStop(0,`rgba(157,155,255,${alpha*.10})`);g.addColorStop(1,`rgba(220,229,255,${alpha*.72})`);ctx.strokeStyle=g;ctx.lineWidth=.6+alpha*2;ctx.shadowColor='#a6b8ff';ctx.shadowBlur=9*alpha;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    const head=trail.at(-1);if(head){const a=Math.max(0,1-(t-head.t)/230);ctx.fillStyle=`rgba(255,250,230,${a*.8})`;ctx.shadowBlur=12*a;ctx.beginPath();ctx.arc(head.x,head.y,2*a,0,Math.PI*2);ctx.fill();}ctx.shadowBlur=0;
+    for(const p of particles){const f=(t-p.t)/420,x=p.x+p.dx*f,y=p.y+p.dy*f,r=2.6*(1-f)+.5;ctx.globalAlpha=(1-f)*.9;ctx.strokeStyle=p.color;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.stroke();}ctx.globalAlpha=1;if(trail.length||particles.length)tick();}
+  function reset(){trail=[];particles=[];cancelAnimationFrame(raf);raf=0;if(ctx)ctx.clearRect(0,0,w,h);}
   function enabled(){return fine.matches&&!reduce.matches&&!document.hidden;}
   function sync(){document.documentElement.classList.toggle('xx27-cursor',enabled());if(!enabled())reset();}
-  sync();fine.addEventListener('change',sync);reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);addEventListener('resize',resize,{passive:true});addEventListener('blur',reset);document.addEventListener('pointerleave',()=>{last=null;});
-  document.addEventListener('pointermove',e=>{if(!enabled()||e.pointerType!=='mouse'||e.buttons||e.target.closest?.('input,textarea,select,[contenteditable]')){last=null;return;}const t=performance.now(),x=e.clientX,y=e.clientY;if(!last){last={x,y};return;}if(t-lastAt<28)return;const dx=x-last.x,dy=y-last.y,d=Math.hypot(dx,dy);last={x,y};if(d<5||d>180||!ensure())return;lastAt=t;const len=Math.min(34,d);add({kind:'trail',x,y,dx:dx/d*len,dy:dy/d*len,t,life:240,a:.45,color:'#e8dcff'});},{passive:true});
-  document.addEventListener('click',e=>{if(!enabled()||!e.detail||e.button!==0||e.target.closest?.('input,textarea,select,[contenteditable]')||!ensure())return;const t=performance.now();for(let i=0;i<7;i++){const angle=i*Math.PI*2/7;add({kind:'spark',x:e.clientX,y:e.clientY,dx:Math.cos(angle)*25,dy:Math.sin(angle)*25,t,life:380,a:.85,color:i%2?'#e7e4ff':'#ffe3a9'});}},{passive:true,capture:true});
+  sync();fine.addEventListener('change',sync);reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);addEventListener('resize',resize,{passive:true});addEventListener('blur',reset);document.addEventListener('pointerleave',reset);
+  document.addEventListener('pointermove',e=>{if(!enabled()||e.pointerType!=='mouse'||e.buttons||e.target.closest?.('input,textarea,select,[contenteditable]'))return;if(!ensure())return;const t=performance.now();for(const p of (e.getCoalescedEvents?.()||[]).concat([e])){const last=trail.at(-1);if(last&&Math.hypot(p.clientX-last.x,p.clientY-last.y)<1)continue;trail.push({x:p.clientX,y:p.clientY,t});}if(trail.length>100)trail.splice(0,trail.length-100);tick();},{passive:true});
+  document.addEventListener('click',e=>{if(!enabled()||!e.detail||e.button!==0||e.target.closest?.('input,textarea,select,[contenteditable]')||!ensure())return;const t=performance.now();for(let i=0;i<7;i++){const a=i*Math.PI*2/7;particles.push({x:e.clientX,y:e.clientY,dx:Math.cos(a)*27,dy:Math.sin(a)*27,t,color:i%2?'#e7e4ff':'#ffe3a9'});}particles=particles.slice(-70);tick();},{passive:true,capture:true});
 })();

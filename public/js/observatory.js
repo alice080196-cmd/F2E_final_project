@@ -495,6 +495,8 @@
     desc.textContent = s.desc;
 // 學習註解：把新建立的元素加入頁面或指定容器。
     el.append(desc);
+    // 2.8：由選中的星點前往生命劇場，不更動星圖運算。
+    const lifeLink=document.createElement('a');lifeLink.className='obs-link';lifeLink.href='stellar-life.html?star='+encodeURIComponent(s.en==='Alpheratz (Pegasus)'?'Alpheratz':s.en);lifeLink.textContent='✦ 探索這顆恆星的一生';el.append(lifeLink);
 // 學習註解：判斷條件，依照結果決定要執行哪一段程式。
     if (cn) {
 // 學習註解：使用 JavaScript 動態建立新的 HTML 元素。

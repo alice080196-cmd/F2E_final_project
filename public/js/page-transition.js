@@ -1,22 +1,21 @@
-// 跨頁星光：僅攔截同站、一般滑鼠點擊；新分頁、錨點與外站連結保持瀏覽器預設行為。
-(() => {
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let leaving=false;
-  function sessionStorageSafe(){try{return sessionStorage.getItem('xx27-intro-seen')==='1';}catch{return false;}}
-  // 上一頁同站導覽時才播放進場，直接開首頁不額外遮住原 Logo 動畫。
-  try { if(sessionStorage.getItem('xx26-route-transition')==='1') {sessionStorage.removeItem('xx26-route-transition');if(!reduce.matches && !(sessionStorage.getItem('xx27-intro-seen') && /(?:\/index\.html|\/)$/.test(location.pathname) && (!location.hash||location.hash==='#/'))){document.documentElement.classList.add('xx26-entering');setTimeout(()=>document.documentElement.classList.remove('xx26-entering'),420);}} } catch {}
-  addEventListener('pageshow',()=>{document.documentElement.classList.remove('xx26-leaving');leaving=false;});
-  document.addEventListener('click',event=>{
-    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduce.matches)return;
-    const anchor=event.target.closest?.('a[href]');
-    if(!anchor||anchor.download||(anchor.target&&anchor.target!=='_self'))return;
-    const url=new URL(anchor.href,location.href);
-    if(url.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.pathname===location.pathname&&url.search===location.search||!url.pathname.endsWith('.html'))return;
-    if(sessionStorageSafe() && /\/index\.html$/.test(url.pathname) && (!url.hash||url.hash==='#/'))return;
-    // React Router 的 Link 已由 React 處理；只攔截沒有 preventDefault 的傳統頁面連結。
-    event.preventDefault();if(leaving)return;leaving=true;
-    document.documentElement.classList.add('xx26-leaving');
-    try { if(!url.pathname.endsWith('/observatory.html'))sessionStorage.setItem('xx26-route-transition','1'); } catch {}
-    setTimeout(()=>location.assign(url.href),230);
-  });
+/* 2.8：共用語意 header/footer、可收合選單與目的地短轉場。 */
+(()=>{
+ const root=document.body.dataset.root||'',page=document.body.dataset.page,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const routes=[['home','首頁','返航回起點'],['seasons','四季星空','沿著四季尋星'],['catalog','16 星座圖鑑','尋找夜空中的星座'],['myths','神話故事','前往翻閱星座的故事'],['guide','觀星指南','欣賞星空前，做一點準備'],['observatory','星空觀測站','展開星圖，開始探索'],['stellar-life','宇宙生命劇場','見證一顆星星的誕生'],['guestbook','留言板','看看大家的星空見聞'],['about','關於星序','星序是怎麼誕生的？']];
+ const lookup=Object.fromEntries(routes.map(r=>[r[0],r]));const seasons={spring:'春季',summer:'夏季',autumn:'秋季',winter:'冬季'};
+ const href=k=>['observatory','stellar-life','guestbook'].includes(k)?root+k+'.html':root+'index.html#/'+(k==='home'?'':k);
+ function describe(url){const filename=url.pathname.split('/').pop()||'index.html',season=url.pathname.match(/\/(spring|summer|autumn|winter)\//)?.[1],q=new URLSearchParams(url.search);let key=filename.replace('.html','');if(key==='index'&&!season)key=url.hash.replace(/^#\/?/,'').split('?')[0]||'home';if(key==='legacy-home')key='home';if(key==='stories')key='myths';if(season&&['constellation','story','index'].includes(key)){let s=(window.XINGXU_CATALOG||[]).find(s=>s.id===q.get('id'))||(window.XINGXU_CATALOG||[]).find(s=>s.season===season);if(key==='index')return {key:'catalog',name:seasons[season],sentence:'沿著'+seasons[season]+'尋星',season};return {key:key==='story'?'myths':'catalog',name:(s?.cn||'星座')+(key==='story'?'神話':''),sentence:key==='story'?'前往翻閱'+(s?.cn||'星座')+'的故事':'下一站，'+(s?.cn||'星座'),season,detail:true};}let r=lookup[key]||lookup.home;return {key:r[0],name:r[1],sentence:r[2]};}
+ const header=document.createElement('header');header.className='xx28-header';header.innerHTML='<nav aria-label="麵包屑導覽" class="xx28-crumb"><ol></ol></nav><button class="xx28-menu-toggle" aria-label="開啟分頁選單" aria-expanded="false" aria-controls="xx28-menu"><span></span><span></span><span></span></button>';
+ const panel=document.createElement('nav');panel.id='xx28-menu';panel.className='xx28-menu';panel.setAttribute('aria-label','網站分頁');panel.hidden=true;
+ const backdrop=document.createElement('button');backdrop.className='xx28-shade';backdrop.hidden=true;backdrop.tabIndex=-1;backdrop.setAttribute('aria-label','關閉選單');
+ document.body.append(backdrop,panel,header);const toggle=header.querySelector('button'),ol=header.querySelector('ol');
+ function open(v,focus=false){panel.hidden=!v;backdrop.hidden=!v;toggle.setAttribute('aria-expanded',String(v));toggle.setAttribute('aria-label',v?'關閉分頁選單':'開啟分頁選單');if(focus)(v?panel.querySelector('a'):toggle)?.focus();}
+ toggle.onclick=()=>open(panel.hidden,true);backdrop.onclick=()=>open(false,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false,true);});
+ const footer=document.createElement('footer');footer.className='xx28-footer';const url=new URL(root+'index.html',location.href);url.hash='';url.search='';const site=document.createElement('a');site.href=href('home');site.textContent=url.href;const about=document.createElement('a');about.href=href('about');about.textContent='關於星序';footer.append(site,document.createTextNode(' · '),about);document.body.append(footer);
+ function update(){const d=describe(new URL(location.href));document.body.classList.toggle('xx28-home',d.key==='home');ol.replaceChildren();const parts=d.key==='home'?[]:[['首頁',href('home')]];if(d.key!=='home'){if(d.detail||d.season){parts.push([lookup[d.key][1],href(d.key)]);if(d.key==='catalog'&&d.detail)parts.push([seasons[d.season],href('catalog')+'?season='+d.season]);}parts.push([d.name]);}else parts.push(['首頁']);for(const [name,link] of parts){const li=document.createElement('li'),a=document.createElement(link?'a':'span');a.textContent=name;if(link)a.href=link;else a.setAttribute('aria-current','page');li.append(a);ol.append(li);}panel.replaceChildren();for(const [k,name] of routes){const a=document.createElement('a');a.href=href(k);a.textContent=name;if(k===d.key)a.setAttribute('aria-current','page');panel.append(a);}open(false);}
+ update();let overlay,timer=0,busy=false,previous=location.href;
+ function show(d,duration=600){if(reduce.matches)return;clearTimeout(timer);overlay?.remove();overlay=document.createElement('div');overlay.className='xx28-transition';overlay.setAttribute('role','status');overlay.innerHTML='<div class="xx28-meteor"></div><div class="xx28-trans-copy"><small>✦ 星序 · 正在前往</small><strong></strong><span></span></div>';overlay.querySelector('strong').textContent=d.name;overlay.querySelector('span').textContent=d.sentence;document.body.append(overlay);timer=setTimeout(()=>{overlay?.remove();overlay=null;},duration);}
+ try{const pending=sessionStorage.getItem('xx28-arrival');sessionStorage.removeItem('xx28-arrival');if(pending){const d=JSON.parse(pending);if(d.url===location.href&&Date.now()-d.time<10000)show(describe(new URL(location.href)),400);}}catch{}
+ addEventListener('hashchange',()=>{update();if(!busy&&previous!==location.href)show(describe(new URL(location.href)));previous=location.href;busy=false;});addEventListener('pageshow',()=>{busy=false;});
+ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||reduce.matches)return;const a=e.target.closest?.('a[href]');if(!a||a.download||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||!(/\.html$/.test(u.pathname)||u.pathname.endsWith('/'))||u.href===location.href)return;const same=u.pathname===location.pathname&&u.search===location.search;if(same&&!u.hash.startsWith('#/'))return;e.preventDefault();e.stopPropagation();if(busy)return;busy=true;open(false);show(describe(u),680);setTimeout(()=>{if(same){location.hash=u.hash;}else{try{sessionStorage.setItem('xx28-arrival',JSON.stringify({url:u.href,time:Date.now()}));}catch{}location.assign(u.href);}},300);},true);
 })();
