@@ -55,3 +55,17 @@
 .reply-send { justify-self:start; border:1px solid #fff9; border-radius:999px; padding:5px 15px; font-size:.82em; }
 .reply-send:disabled { opacity:.45; cursor:not-allowed; }
 .reply-feedback { font-size:.8em!important; margin:0!important; }
+
+/* 2.7：主留言星芒細框、回覆灰紫底、縮排；保留原回覆讀取／送出流程。 */
+.guestbook .guest-entry { position:relative; border:1px solid #c5b7d87a; border-radius:12px; margin:16px 0; padding:18px clamp(12px,2vw,24px); background:#100d2266; animation:none; }
+.guestbook .guest-entry::before,.guestbook .guest-entry::after { content:'✦'; position:absolute; pointer-events:none; color:#ffe8b5; font-size:12px; line-height:1; text-shadow:0 0 7px #ffe7be; }
+.guestbook .guest-entry::before { top:-6px; left:14px; } .guestbook .guest-entry::after { bottom:-6px; right:14px; }
+.guestbook .reply-panel { margin:12px 0 0 clamp(8px,2vw,22px); padding:12px; background:#85829532; border:1px solid #d2c8e343; border-left:2px solid #c8bbdfb0; border-radius:8px; }
+.guestbook .reply-entry { padding:10px 4px; border-bottom:1px solid #e0d6ee30; }
+.guestbook .reply-heading { letter-spacing:.08em; }
+.guestbook .reply-toggle { transition:color .2s,text-shadow .2s; }
+.guestbook .reply-toggle:hover { text-shadow:0 0 8px #ffe0a980; }
+@media(max-width:420px){.guestbook .reply-panel{margin-left:6px;padding:9px;}}
+/* 星芒旁的短尾光是靜態裝飾，避免每張留言都在閃動。 */
+.guestbook .guest-entry::before,.guestbook .guest-entry::after { width:40px; text-align:right; background:linear-gradient(90deg,transparent,#ddc8e7aa 78%,transparent 79%) left center/100% 1px no-repeat; }
+.guestbook .guest-entry::after { text-align:left; background-image:linear-gradient(90deg,transparent 21%,#ddc8e7aa 22%,transparent); }

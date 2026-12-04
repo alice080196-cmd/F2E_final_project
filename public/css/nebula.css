@@ -430,3 +430,25 @@ html.xx26-leaving::after { content:''; position:fixed; inset:0; z-index:9999; po
 html.xx26-entering::before { content:''; position:fixed; inset:0; z-index:9998; pointer-events:none; background:#090714; animation:xx26-enter .38s ease-out both; }
 @keyframes xx26-enter { from {opacity:1;} to {opacity:0;} }
 @media(prefers-reduced-motion:reduce){html.xx26-entering::before,html.xx26-leaving::after{display:none;}}
+
+/* 2.7：首頁進場只播一次（同一瀏覽分頁工作階段），保留原背景與 hover。 */
+.cover.skip-intro .cover-stage,.cover.skip-intro .cover-stage * { animation:none!important; }
+.cover.skip-intro .welcome-rule,.cover.skip-intro .logo-orbits [pathLength] { stroke-dashoffset:0!important; }
+.cover-link.s8 { left:71%; top:15%; font-size:1.75cqw; --nav-delay:.7s; }
+/* 麵包屑放在既有內容上方，不取代原角落首頁。 */
+.xx27-crumb { position:absolute; z-index:19; top:12px; left:clamp(78px,11%,148px); right:12px; font-size:clamp(11px,1.05vw,14px); line-height:1.5; color:#e9e2ef; }
+.xx27-crumb ol { display:flex; flex-wrap:wrap; gap:2px 9px; list-style:none; padding:0; margin:0; }
+.xx27-crumb li { display:flex; gap:9px; align-items:baseline; }
+.xx27-crumb li+li::before { content:'›'; color:#c6b6d6; }
+.xx27-crumb a { text-decoration:underline; text-underline-offset:3px; }
+.xx27-crumb [aria-current] { color:#fff1c9; }
+body[data-page="observatory"] .xx27-crumb { left:12px; right:auto; top:5px; background:#100d20bb; padding:3px 8px; border-radius:4px; }
+body[data-page="observatory"] .obs-instruction { top:34px; }
+.xx27-particles { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:9997; }
+@media(hover:hover) and (pointer:fine) {
+ html.xx27-cursor body { cursor:url('../images/cursor-star.svg') 2 2,auto; }
+ html.xx27-cursor :is(a,button,summary,[role="button"]):not(:disabled) { cursor:url('../images/cursor-point.svg') 9 9,pointer; }
+ html.xx27-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,[contenteditable]) { cursor:text; }
+ html.xx27-cursor :is(button:disabled,input:disabled) { cursor:not-allowed; }
+}
+@media(max-width:700px){ .cover-link.s8 {left:49%;top:92%;font-size:clamp(13px,3.7vw,19px);} .xx27-crumb{left:76px;top:8px;right:8px;} }
