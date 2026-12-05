@@ -139,7 +139,7 @@
     // WELCOME 的 O 使用正向星芒；兩條底線分開繪製，讓動畫依序延伸。
     const word=`<div class="welcome-word" aria-label="WELCOME"><span class="welcome-left">WELC</span><svg class="welcome-star" viewBox="-56 -59 112 118" aria-hidden="true"><g>${coverStar}</g></svg><span class="welcome-right">ME</span></div><svg class="welcome-lines" viewBox="0 0 520 26" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(12 12) scale(.27)"><g class="welcome-origin">${coverStar}</g></g><path class="welcome-rule first" pathLength="1" d="M22 12 H490" fill="none" stroke="currentColor" stroke-width=".9"/><path class="welcome-rule second" pathLength="1" d="M58 17 H520" fill="none" stroke="currentColor" stroke-width=".9"/></svg>`;
     const nav=[['四季星空','seasons.html'],['觀星指南','guide.html'],['神話故事','myths.html'],['星空觀測站','observatory.html'],['關於星序','about.html'],['16 星座圖鑑','catalog.html'],['留言板','guestbook.html'],['宇宙生命劇場','stellar-life.html']];
-    host.innerHTML=`<div class="cover-stage"><div class="cover-logo"><img class="xx28-brand" src="${root}images/brand/logo-light.webp" alt="星序"></div><div class="cover-welcome">${word}</div>${nav.map(([label,url],i)=>`<a class="cover-link s${i+1}" href="${link(url)}"><span class="spark" aria-hidden="true">✦</span>${label}</a>`).join('')}</div>`;
+    host.innerHTML=`<div class="cover-stage"><div class="cover-logo"><img class="xx28-brand" src="${root}images/brand/logo-light-blended.webp" alt="星序"></div><div class="cover-welcome">${word}</div>${nav.map(([label,url],i)=>`<a class="cover-link s${i+1}" href="${link(url)}"><span class="spark" aria-hidden="true">✦</span>${label}</a>`).join('')}</div>`;
     host.className='cover';
   }
   // 四季與神話總覽使用同一個時間軸元件，連結的目標不同。
@@ -173,7 +173,7 @@
   function sources(d){return `<ul class="source-list">${d.sources.map(([name,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a></li>`).join('')}</ul>`;}
   function fold(title,body){return `<details class="disclosure"><summary>${esc(title)}</summary><div class="disclosure-body">${body}</div></details>`;}
   function hero(s,d,story){
-    const links=story?[[detailLink(s),'星座介紹'],['#story','神話故事'],[link('seasons.html'),'四季星空']]:[[detailLink(s,true),'神話故事'],[link('guide.html?season='+s.season),'觀星指南'],[link('seasons.html'),'四季星空']];
+    const links=story?[[detailLink(s),'星座介紹'],[link('myths.html'),'神話故事'],[link('seasons.html'),'四季星空']]:[[detailLink(s,true),'神話故事'],[link('guide.html?season='+s.season),'觀星指南'],[link('seasons.html'),'四季星空']];
     return `<section class="constellation-cover"><h1>${esc(d.cn)}　<span>${esc(d.en)}</span></h1><div class="constellation-hero-grid"><div class="side-title">${story?'神話故事':'星座介紹'}</div><div class="hero-chart">${miniChart(s.id)}</div><nav class="hero-nav">${links.map(([url,name])=>`<a href="${url}">${name}</a>`).join('')}</nav></div></section>`;
   }
   function starDetail(story=false){
@@ -198,6 +198,7 @@
     const facts=[['適合觀測月份（臺灣晚間）',d.season],['代表亮星',d.star],['星座面積',d.area],['占星／補充資訊',d.sign]].map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('');
     // 星座介紹與形象插畫移到代表亮星前面，預設展開，不修改原本的文字或圖片。
     host.innerHTML=hero(s,d,false)+`<section class="detail-section intro-section" id="intro">${fold('星座介紹與形象插畫',`<p>${esc(d.lead)}</p><img class="extra-art" src="${link('images/constellations/'+s.id+'.png')}" alt="${esc(d.cn)}原版形象插畫"><div class="fact-list">${facts}</div>`).replace('<details class="disclosure">','<details class="disclosure" open>')}</section><section class="detail-section bright-section" id="bright"><h2 class="section-heading">代表亮星</h2>${ui.chart(s.id)}${fold('所有亮星資料',d.stars.map(([n,t],i)=>`<button class="star-reference" data-star="${i}">✦ ${esc(n)}</button><p>${esc(t)}</p>`).join(''))}</section>${window.XINGXU_EXTRA?.mount(s.id)||''}<section class="detail-section" id="deep"><h2 class="section-heading">相關天體</h2>${deep}</section><section class="detail-section" id="additional"><h2 class="section-heading">星座補充資料</h2>${fold('辨認星座與歷史文化',`<p>${esc(d.recognize)}</p><p>${esc(d.history)}</p><p>星座連線圖是辨識輔助，實際尋星時請搭配可信星圖或觀星 App。觀測月份是一般性建議，不代表特定今晚的可見性或天氣。</p>`)}${fold('星座背後的神話',`<h3>${esc(d.mythtitle)}</h3><p>${esc(d.mythlead)}</p><a href="${detailLink(s,true)}">閱讀完整故事 →</a>`)}${fold('參考資料與製作說明',`<p>本文依參考資料整理並重新撰寫。神話為文化傳說，不是科學史實。</p>${sources(d)}`)}<nav class="bottom-nav"><a href="${link('catalog.html?season='+s.season)}">同季星座圖鑑</a><a href="${link('guide.html?season='+s.season)}">觀星指南</a><a href="${detailLink(s,true)}">神話故事</a></nav></section>`;
+    const fav=document.createElement('button');fav.type='button';fav.className='xx31-favorite';fav.textContent='☆ 收藏此星座';fav.dataset.memberFavorite=JSON.stringify({kind:'constellation',id:s.id});host.querySelector('.intro-section')?.prepend(fav);window.dispatchEvent(new Event('xingxu-favorite-refresh'));
     ui.bindChart(host);
     // 2.8：在已選亮星的回饋區補上劇場入口，不變更星點位置或原有內容。
     const attachLife=i=>{const name=d.stars[i]?.[0];const f=host.querySelector('.v2-feedback');if(!name||!f)return;const candidates=(window.XINGXU_STARS||[]).filter(x=>x.group===s.id);const target=candidates.find(x=>name.includes(x.en))||candidates.find(x=>x.cn&&name.includes(x.cn))||(name.includes('Navi')?candidates.find(x=>x.en==='Gamma Cassiopeiae'):name.includes('Tarf')?candidates.find(x=>x.en==='Altarf'):null);if(!target)return;f.querySelector('.xx28-life-link')?.remove();const a=document.createElement('a');a.className='xx28-life-link';a.href=root+'stellar-life.html?star='+encodeURIComponent(target.en);a.textContent='✦ 探索這顆恆星的一生';f.append(a);};
@@ -233,7 +234,7 @@
   // 關於頁面依照設計稿排版，製作人與日期使用朋友提供的內容。
   function about(){host.className='page-wrap';host.innerHTML=`<h1>關於星序</h1><div class="about-copy">《星序》 STELLAR SEASONS<br>　星序名稱取自星星的四季時序<br>　是一個以四季星空為主題的探索網站<br>　讓讀者從夜空中的亮星出發，認識星空與文化</div><hr class="about-rule"><p class="about-copy">網站最近更新日期：　2026/12/04</p><div class="credits"><div>設計<strong>王禹婕</strong></div><div>程式<strong>林沂嫻</strong></div><div>指導老師<strong>俞齊山、陳珮玄</strong></div></div><div style="margin-top:32px">${fold('網站介紹與觀測說明','<p>《星序｜Seasons of the Sky》是一個結合天文科普、星座神話與互動導覽的學習型網站。希望讓初次接觸觀星的人，也能從熟悉的故事開始，一步步認識真實夜空。</p><p>我們將天文學與占星文化清楚區分；互動星圖為教學示意，並非即時、精確的天文定位系統。</p>')}</div>`;}
   // 等待可選的 Firebase 資料載入完成，再產生星圖；本機模式立即完成。
-  if(page==='observatory'||page==='react-shell'||page==='stellar-life')return;
+  if(page==='observatory'||page==='react-shell'||page==='stellar-life'||page==='journey')return;
   if(page==='home'){cover();if(!window.XINGXU_FIRST_INTRO())host.classList.add('skip-intro');return;}
   window.XINGXU_DATA_READY.then(()=>{
     if(page==='seasons'||page==='myths')timeline(page==='myths');

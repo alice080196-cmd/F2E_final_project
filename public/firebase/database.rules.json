@@ -51,6 +51,92 @@
           }
         }
       }
+    },
+    "members": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        "history": {
+          "$entry": {
+            ".validate": "newData.hasChildren(['id','at'])",
+            "id": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "favorites": {
+          "$entry": {
+            ".validate": "newData.hasChildren(['kind','id','at'])",
+            "kind": {
+              ".validate": "newData.val() === 'star' || newData.val() === 'constellation'"
+            },
+            "id": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "wishes": {
+          "$entry": {
+            ".validate": "newData.hasChildren(['kind','id','at'])",
+            "kind": {
+              ".validate": "newData.val() === 'star' || newData.val() === 'constellation'"
+            },
+            "id": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() == now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "journals": {
+          "$entry": {
+            ".validate": "newData.hasChildren(['kind','id','date','place','weather','note','at'])",
+            "kind": {
+              ".validate": "newData.val() === 'star' || newData.val() === 'constellation'"
+            },
+            "id": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() == now"
+            },
+            "date": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "place": {
+              ".validate": "newData.isString() && newData.val().length <= 100"
+            },
+            "weather": {
+              ".validate": "newData.val() === '晴朗' || newData.val() === '多雲' || newData.val() === '有光害' || newData.val() === '其他'"
+            },
+            "note": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }
