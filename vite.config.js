@@ -2,4 +2,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import {offlineBuild} from './build/pwa.js';
-export default defineConfig({ base:'./',plugins:[react(),offlineBuild()],publicDir:'public' });
+import {skyEventsPlugin} from './build/sky-events.js';
+export default defineConfig({ base:'./',plugins:[react(),offlineBuild(),skyEventsPlugin()],publicDir:'public' });

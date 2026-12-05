@@ -19,6 +19,9 @@
  paths.diskstar=[...origin,['blue','高溫恆星','核心核融合開始，形成明亮的熱星。'],['diskstar','高速自轉與氣體盤','快速自轉與物質拋出可能形成星周氣體盤，影響觀測亮度。']];
  paths.variable=[...origin,['main','主序階段','恆星核心進行核融合，提供長期能量。'],['giant','演化中的巨星','外層逐漸膨脹，部分恆星進入不穩定帶。'],['pulse','造父變星脈動','恆星外層週期性膨脹與收縮，造成規律亮度變化；非實際週期比例。']];
  paths.hot=[...origin,['blue','高溫藍白色恆星','較熱的星體呈現藍白光；單靠目前顏色不能決定初始質量及最後結局。']];
+ // 3.3：等角色的最終站位進入視窗，才載入帶手腳動畫的 SVG 並開始走路。
+ const walker=document.querySelector('.life-walker');
+ if(walker){let started=false,observer;const startWalk=()=>{if(started)return;started=true;observer?.disconnect();const reveal=()=>walker.classList.add('life-walk-started');walker.addEventListener('load',reveal,{once:true});walker.addEventListener('error',()=>{walker.classList.add('life-walk-started');},{once:true});walker.src=walker.dataset.src;if(walker.complete&&walker.naturalWidth)reveal();};if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.45))startWalk();},{threshold:[.45]});observer.observe(walker);}else startWalk();}
  const $=id=>document.getElementById(id),search=$('life-search'),filter=$('life-filter'),results=$('life-results'),choice=$('life-choice'),start=$('life-start'),view=$('life-view'),lens=$('life-lens'),play=$('life-play'),sound=$('life-sound');let selected=null,current=null,index=0,timer=0,playing=false,ctx,activeModel='unknown';const cinema=window.XINGXU_CINEMA,model=$('life-model'),modelLabel=$('life-model-label');const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  
  const key='xingxu-life-history-v1';let history=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))history=saved.filter(id=>stars.some(s=>s[0]===id));}catch{}let persistent=true;

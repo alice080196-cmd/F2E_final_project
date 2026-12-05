@@ -32,3 +32,14 @@
 .life-walker{left:43%;width:clamp(84px,18cqw,192px);bottom:clamp(12px,5.5cqw,62px);filter:drop-shadow(0 0 10px #a0e9e72e)}
 @media(max-width:760px){.life-board{top:0}.life-walker{left:43%;width:clamp(66px,18cqw,105px);bottom:clamp(12px,5.5cqw,30px)}}
 @media(max-width:760px){.life-intro{padding-bottom:34px}.life-stage-art{bottom:30px}.life-walker{left:37%;width:clamp(83px,23cqw,105px)}.life-intro p{position:absolute;bottom:0;margin:0;padding:5px 16px}}
+/* 3.3：縮短劇場首屏標題占用高度；先留出角色站位，進入可視區才啟動。 */
+.life-page{padding-top:clamp(74px,8vh,88px)}.life-page>header .life-eyebrow{margin:0 0 4px}.life-page>header h1{font-size:clamp(32px,4.3vw,62px);margin:2px 0 5px}.life-page>header>p:last-child{margin:5px 0 10px}.life-walker{animation:none;aspect-ratio:460/555;opacity:0;transform:none}.life-walker.life-walk-started{opacity:1;animation:life-entry 2.4s cubic-bezier(.2,.6,.35,1) both}.life-board{animation:none}
+@media(min-width:761px){.life-intro{min-height:clamp(355px,calc(100svh - 220px),615px)}.life-layout:has(#life-view:not([hidden])){min-height:clamp(355px,calc(100svh - 220px),615px)}}
+@media(max-width:760px){.life-page{padding-top:76px}.life-intro{min-height:clamp(245px,42svh,330px)}}
+@media(prefers-reduced-motion:reduce){.life-walker.life-walk-started{animation:none}}
+@media(min-width:761px){
+ .life-page>header>p:last-child{margin:4px 0 7px}
+ .life-intro{min-height:clamp(355px,calc(100svh - 235px),590px);box-sizing:border-box}
+ .life-board{max-height:clamp(355px,calc(100svh - 235px),590px);overflow:auto;scrollbar-width:thin;scrollbar-color:#b6a8c9 #211a32}
+ .life-layout:has(#life-view:not([hidden])){min-height:clamp(355px,calc(100svh - 235px),590px)}
+}
