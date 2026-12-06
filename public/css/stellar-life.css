@@ -43,3 +43,15 @@
  .life-board{max-height:clamp(355px,calc(100svh - 235px),590px);overflow:auto;scrollbar-width:thin;scrollbar-color:#b6a8c9 #211a32}
  .life-layout:has(#life-view:not([hidden])){min-height:clamp(355px,calc(100svh - 235px),590px)}
 }
+/* 3.4：右側選星板往上延伸，岩石和面板仍共享同一底線。 */
+@media(min-width:761px){
+ .life-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,min(30vw,370px));column-gap:clamp(16px,2.2vw,36px);row-gap:0;align-items:start}
+ .life-page>header{grid-column:1;grid-row:1;margin:0 0 12px}
+ .life-page>.life-layout{display:contents}
+ .life-layout>.life-scene{grid-column:1;grid-row:2;align-self:stretch}
+ .life-layout>.life-board{grid-column:2;grid-row:1/3;align-self:stretch;max-height:none;min-height:0;overflow:auto;height:0;min-height:100%;align-content:start}
+ .life-layout .life-results{max-height:clamp(125px,24vh,290px)}
+ .life-page>.life-history,.life-page>.life-note{grid-column:1/-1}
+ .life-intro{min-height:clamp(315px,calc(100svh - 240px),570px)}
+ .life-layout:has(#life-view:not([hidden]))>.life-board{grid-column:2;grid-row:1/3}
+}

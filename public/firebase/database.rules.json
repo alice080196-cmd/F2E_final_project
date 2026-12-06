@@ -108,7 +108,7 @@
           "$entry": {
             ".validate": "newData.hasChildren(['kind','id','date','place','weather','note','at'])",
             "kind": {
-              ".validate": "newData.val() === 'star' || newData.val() === 'constellation'"
+              ".validate": "newData.val() === 'star' || newData.val() === 'constellation' || newData.val() === 'custom'"
             },
             "id": {
               ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
@@ -123,7 +123,7 @@
               ".validate": "newData.isString() && newData.val().length <= 100"
             },
             "weather": {
-              ".validate": "newData.val() === '晴朗' || newData.val() === '多雲' || newData.val() === '有光害' || newData.val() === '其他'"
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
             },
             "note": {
               ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
