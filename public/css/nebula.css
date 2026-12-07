@@ -472,3 +472,7 @@ body[data-page=observatory] .float-tools{margin-top:0;max-height:calc(100% - 80p
 /* 3.3：只調整 16 星座介紹與神話詳細頁的首屏，避免麵包屑緊貼大標題。 */
 body:is([data-page="new-detail"],[data-page="new-story"]) .constellation-cover{padding-top:clamp(96px,12vh,132px)}
 @media(max-width:700px){body:is([data-page="new-detail"],[data-page="new-story"]) .constellation-cover{padding-top:112px}}
+
+/* 3.5: related objects retain one description and their original images. */
+.deep-row:has(> :only-child){grid-template-columns:minmax(0,42%);justify-content:center}
+@media(max-width:760px){.deep-row:has(> :only-child){grid-template-columns:minmax(0,1fr)}}
