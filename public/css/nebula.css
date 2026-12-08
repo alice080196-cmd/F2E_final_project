@@ -476,3 +476,6 @@ body:is([data-page="new-detail"],[data-page="new-story"]) .constellation-cover{p
 /* 3.5: related objects retain one description and their original images. */
 .deep-row:has(> :only-child){grid-template-columns:minmax(0,42%);justify-content:center}
 @media(max-width:760px){.deep-row:has(> :only-child){grid-template-columns:minmax(0,1fr)}}
+
+/* 3.6：僅觀星指南 FAQ 的可展開入門器材圖解。 */
+.guide-telescope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:14px 0}.guide-telescope-item{min-width:0;padding:12px;border:1px solid #cdbfe742;border-radius:12px;background:#1712266b}.guide-telescope-item svg{display:block;width:100%;max-width:128px;height:auto;margin:0 auto 8px}.guide-telescope-item h3{font-size:1em;margin:0 0 6px;color:#ffe9b9}.guide-telescope-item p,.guide-telescope-note{font-size:.83em;line-height:1.65;margin:0}.guide-telescope-note{color:#e7d7ee}

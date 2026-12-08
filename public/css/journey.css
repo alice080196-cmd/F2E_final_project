@@ -72,3 +72,11 @@ body[data-page=journey]:has(#journey-account:not([hidden])) .xx28-crumb{max-widt
 .journey-tv-wrap{padding-top:clamp(125px,20vw,195px)}.journey-tv-alien{width:clamp(140px,24%,225px);transform:none}
 @media(max-width:760px){.journey-tv-wrap{padding-top:clamp(120px,27vw,180px)}.journey-tv-alien{width:clamp(140px,34%,205px)}}
 .journey-map .journey-cluster:not(.lit):is(:hover,[aria-pressed=true]){color:#d6c9ed;border-color:#c9b9e7a0}.journey-diary .journey-grid{align-items:start}.journey-diary .journey-grid label{align-content:start}
+
+/* 3.6：以電視上緣為定位基準，去背角色的手掌與機殼重疊，維持原插畫比例。 */
+.journey-tv-wrap{padding-top:clamp(60px,10vw,110px)}
+.journey-tv-alien{top:auto;bottom:calc(100% - 7px);left:clamp(22px,12%,130px);width:clamp(70px,12%,113px);height:auto;opacity:.72;transform:none;filter:drop-shadow(0 2px 5px #130e2d40);z-index:3}
+.journey-tv{background:repeating-linear-gradient(135deg,#fff0 0px,#fff1 1px,transparent 1px,transparent 5px),linear-gradient(135deg,#f8dbdcb8,#c8dce6b8 38%,#e6c7e1b8 68%,#bcb5dbb8);border-color:#ddd0e4b8;box-shadow:inset 0 0 0 5px #f6e3ea4a,inset 0 -8px 16px #74608b55,0 12px 24px #07051844}
+.journey-tv::before,.journey-tv::after{background:linear-gradient(#d6c0dfa8,#edd5d9a8);border-color:#c6a8cf99}
+.journey-tv-screen{border-color:#f7e4e6b8;background:radial-gradient(ellipse at 15% 95%,#b78acb38,transparent 55%),radial-gradient(ellipse at 95% 8%,#6fa4cb40,transparent 50%),#17142ee8}
+@media(max-width:760px){.journey-tv-wrap{padding-top:clamp(60px,15vw,95px)}.journey-tv-alien{width:clamp(70px,17%,103px);left:12%;bottom:calc(100% - 6px)}}
