@@ -148,7 +148,7 @@
     host.innerHTML=`<h1 class="vertical-title">${myth?'神話故事':'四季星空'}</h1><div class="timeline">${seasons.map(([key,cn,en],i)=>{
       const left=i%2===0;
       const links=catalog.filter(s=>s.season===key).map(s=>`<a href="${detailLink(s,myth)}">${esc(s.cn.replace(/座$/,''))}</a>`).join('<span aria-hidden="true">✦</span>');
-      return `<div class="time-dot" style="grid-row:${i+1};--step:${i}"><svg viewBox="-52 -52 104 104" aria-hidden="true"><g transform="scale(.8,1)">${sparkle}</g><g transform="rotate(45) scale(.38)">${sparkle}</g></svg></div><section class="time-item ${left?'left':'right'}" style="grid-row:${i+1};--step:${i}"><h2>${left?`<small>${en}</small>　${cn}`:`${cn}　<small>${en}</small>`}</h2><div class="time-links">${links}</div></section>`;
+      return `<div class="time-dot" style="grid-row:${i+1};--step:${i}"><svg viewBox="-52 -52 104 104" aria-hidden="true"><g transform="scale(.8,1)">${sparkle}</g><g transform="rotate(45) scale(.38)">${sparkle}</g></svg></div><section data-season="${key}" class="time-item ${left?'left':'right'}" style="grid-row:${i+1};--step:${i}"><h2>${left?`<small>${en}</small>　${cn}`:`${cn}　<small>${en}</small>`}</h2><div class="time-links">${links}</div></section>`;
     }).join('')}</div>`;
   }
   // 星座圖鑑：原本的搜尋與篩選邏輯移到獨立頁面，卡片改為精簡星圖。

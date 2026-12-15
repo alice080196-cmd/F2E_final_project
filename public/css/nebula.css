@@ -77,6 +77,11 @@ img { max-width:100%; height:auto; display:block; }
 .time-item.right { grid-column:3; text-align:left; }
 .time-item h2 { font-size:clamp(23px,2.65vw,35px); letter-spacing:.09em; margin:0 0 18px; }
 .time-item h2 small { font-size:.72em; }
+/* 3.7：只調整四季大標題，保留星座入口白字。 */
+.time-item[data-season="spring"] h2 { color:#c6ddd1; }
+.time-item[data-season="summer"] h2 { color:#c2d4e9; }
+.time-item[data-season="autumn"] h2 { color:#e1c9b7; }
+.time-item[data-season="winter"] h2 { color:#d0c8e5; }
 .time-links { display:flex; align-items:center; justify-content:inherit; flex-wrap:wrap; gap:.3em .65em; font-size:clamp(16px,2vw,24px); white-space:nowrap; text-shadow:0 0 5px #fff8; }
 .left .time-links { justify-content:flex-end; }
 .right .time-links { justify-content:flex-start; }
@@ -354,7 +359,11 @@ img { max-width:100%; height:auto; display:block; }
 .welcome-origin { transform-box:fill-box; transform-origin:center; animation:stellar-spark .65s 1.05s both; }
 .welcome-rule.first { animation:welcome-draw 1.05s 1.25s both; }
 .welcome-rule.second { animation:welcome-draw 1s 1.46s both; }
-.cover-link { animation:appear .65s calc(1.65s + var(--nav-delay,0s)) both; }
+.cover-link { animation:appear .65s calc(1.65s + var(--nav-delay,0s)) both, xx37-entry-glow .95s ease-in-out calc(2.35s + var(--nav-delay,0s)) 1; }
+@keyframes xx37-entry-glow {
+  0%,100% { color:#fff; text-shadow:0 0 6px #fff9; }
+  48% { color:#ffe6b7; text-shadow:0 0 7px #fff4cf,0 0 18px #f5d6a8,0 0 28px #d8b6ff88; }
+}
 .cover-link.s2 { --nav-delay:.1s; }.cover-link.s3 { --nav-delay:.2s; }.cover-link.s4 { --nav-delay:.3s; }.cover-link.s5 { --nav-delay:.4s; }.cover-link.s6 { --nav-delay:.5s; }
 @keyframes stellar-letter { from { opacity:0; filter:blur(5px); } to { opacity:1; filter:blur(0); } }
 @keyframes stellar-spark { 0% { opacity:0; transform:scale(.15); filter:drop-shadow(0 0 0 #fff); } 55% { opacity:1; transform:scale(1.09); filter:drop-shadow(0 0 10px #fff); } 100% { opacity:1; transform:scale(1); filter:none; } }
